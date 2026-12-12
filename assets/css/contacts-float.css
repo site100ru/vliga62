@@ -1,0 +1,154 @@
+.callback-button-wrapper {
+	position: fixed;
+	bottom: 100px;
+	right: 25px;
+	z-index: 999;
+}
+
+.callback-button {
+	width: 70px;
+	height: 70px;
+	background: var(--color-accent, #e0a753);
+	border-radius: 50%;
+	animation: vl-waves linear 2s infinite;
+	transition: .25s;
+	cursor: pointer;
+	padding-top: 15px;
+	padding-left: 15px;
+	position: relative;
+	top: 0;
+	left: 0;
+	z-index: 999;
+	outline: none;
+}
+
+.callback-button:hover,
+.callback-button:focus-visible {
+	background: var(--color-accent-hover, #e49726);
+}
+
+.callback-button-ico {
+	width: 40px;
+	height: 40px;
+	filter: invert();
+	background-position: center;
+	background-repeat: no-repeat;
+	background-size: cover;
+	animation: vl-change linear 16s infinite;
+	transition: transform 1s ease-in-out;
+}
+
+.callback-button-wrapper.is-open .callback-button {
+	animation: none;
+}
+
+.callback-button-wrapper.is-open .callback-button-ico {
+	animation: vl-change2 linear .5s;
+	background-image: url(../img/ico/callback/callback-button-close.png);
+	transform: rotate(180deg);
+}
+
+@keyframes vl-waves {
+	0% {
+		box-shadow: 0 0 0 0 rgba(224, 167, 83, .3), 0 0 0 0 rgba(224, 167, 83, .3), 0 0 8px 0 rgba(0, 0, 0, .5);
+	}
+
+	50% {
+		box-shadow: 0 0 0 0 rgba(224, 167, 83, .15), 0 0 0 15px rgba(224, 167, 83, .15), 0 0 8px 0 rgba(0, 0, 0, .5);
+	}
+
+	100% {
+		box-shadow: 0 0 0 20px rgba(224, 167, 83, 0), 0 0 0 30px rgba(224, 167, 83, 0), 0 0 8px 0 rgba(0, 0, 0, .5);
+	}
+}
+
+@keyframes vl-change {
+	0% { background-image: url(../img/ico/callback/callback-button-ico.png); transform: rotate(0deg); opacity: 0; }
+	1% { background-image: url(../img/ico/callback/callback-button-ico.png); transform: rotate(360deg); opacity: 1; }
+	19% { background-image: url(../img/ico/callback/callback-button-ico.png); transform: rotate(360deg); opacity: 1; }
+	20% { background-image: url(../img/ico/callback/callback-button-ico.png); transform: rotate(0deg); opacity: 0; }
+	21% { background-image: url(../img/ico/callback/callback-phone-ico.png); transform: rotate(0deg); opacity: 0; }
+	22% { background-image: url(../img/ico/callback/callback-phone-ico.png); transform: rotate(360deg); opacity: 1; }
+	39% { background-image: url(../img/ico/callback/callback-phone-ico.png); transform: rotate(360deg); opacity: 1; }
+	40% { background-image: url(../img/ico/callback/callback-phone-ico.png); transform: rotate(0deg); opacity: 0; }
+	41% { background-image: url(../img/ico/callback/callback-whatsapp-ico.svg); transform: rotate(0deg); opacity: 0; }
+	42% { background-image: url(../img/ico/callback/callback-whatsapp-ico.svg); transform: rotate(360deg); opacity: 1; }
+	59% { background-image: url(../img/ico/callback/callback-whatsapp-ico.svg); transform: rotate(360deg); opacity: 1; }
+	60% { background-image: url(../img/ico/callback/callback-whatsapp-ico.svg); transform: rotate(0deg); opacity: 0; }
+	61% { background-image: url(../img/ico/callback/callback-telegram-ico.svg); transform: rotate(0deg); opacity: 0; }
+	62% { background-image: url(../img/ico/callback/callback-telegram-ico.svg); transform: rotate(360deg); opacity: 1; }
+	79% { background-image: url(../img/ico/callback/callback-telegram-ico.svg); transform: rotate(360deg); opacity: 1; }
+	80% { background-image: url(../img/ico/callback/callback-telegram-ico.svg); transform: rotate(0deg); opacity: 0; }
+	81% { background-image: url(../img/ico/callback/callback-max-ico.png); transform: rotate(0deg); opacity: 0; }
+	82% { background-image: url(../img/ico/callback/callback-max-ico.png); transform: rotate(360deg); opacity: 1; }
+	99% { background-image: url(../img/ico/callback/callback-max-ico.png); transform: rotate(360deg); opacity: 1; }
+	100% { background-image: url(../img/ico/callback/callback-max-ico.png); transform: rotate(0deg); opacity: 0; }
+}
+
+@keyframes vl-change2 {
+	0% { transform: rotate(0deg); opacity: 0; }
+	50% { transform: rotate(180deg); opacity: 1; }
+}
+
+.callback-item {
+	width: 50px;
+	height: 50px;
+	background: var(--color-accent, #e0a753);
+	border-radius: 50%;
+	cursor: pointer;
+	position: absolute;
+	left: 10px;
+	top: 0;
+	opacity: 0;
+	visibility: hidden;
+	z-index: 1;
+	transition: .25s;
+}
+
+.callback-item a {
+	display: block;
+	padding: 10px;
+}
+
+.callback-button-wrapper.is-open .callback-item {
+	top: var(--vl-offset);
+	opacity: 1;
+	visibility: visible;
+}
+
+.callback-item:hover {
+	background: var(--color-accent-hover, #e49726);
+}
+
+.callback-item-ico {
+	width: 30px;
+	height: 30px;
+	filter: invert();
+	background-position: center;
+	background-repeat: no-repeat;
+	background-size: contain;
+}
+
+.callback-form-button .callback-item-ico {
+	background-image: url(../img/ico/callback/callback-phone-button-ico.svg);
+}
+
+.callback-phone-button .callback-item-ico {
+	background-image: url(../img/ico/callback/callback-phone-ico.svg);
+}
+
+.callback-whatsapp-button .callback-item-ico {
+	background-image: url(../img/ico/callback/callback-whatsapp-ico.svg);
+}
+
+.callback-telegram-button .callback-item-ico {
+	background-image: url(../img/ico/callback/callback-telegram-ico.svg);
+}
+
+.callback-max-button .callback-item-ico {
+	background-image: url(../img/ico/callback/callback-max-ico.png);
+}
+
+.vl-social-text {
+	font-size: 14px;
+}

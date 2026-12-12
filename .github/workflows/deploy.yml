@@ -1,0 +1,19 @@
+name: Deploy vliga62.ru
+
+on:
+  push:
+    branches: [main]
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Connect to server
+        uses: appleboy/ssh-action@v0.1.10
+        with:
+          host: ${{ secrets.REGRU_HOST }}
+          username: ${{ secrets.REGRU_USER }}
+          key: ${{ secrets.REGRU_KEY }}
+          script: |
+            cd /var/www/u1538455/data/www/vliga62.ru/wp-content/themes/vliga62
+            git pull
