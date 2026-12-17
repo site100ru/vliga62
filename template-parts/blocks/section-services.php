@@ -13,7 +13,7 @@ $items = get_field('items') ?: vl_home_defaults('services');
 
 		<div class="row g-4">
 			<?php foreach ($items as $i => $item):
-				$img = vl_img_url($item['image'] ?? 0, $item['image_url'] ?? '', 'large');
+				$img = vl_img_url($item['image'] ?? 0, $item['image_url'] ?? '', 'full');
 				$link = $item['link'] ?? '';
 				$tag = $link ? 'a' : 'div';
 				?>

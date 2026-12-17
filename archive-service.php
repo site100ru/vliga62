@@ -30,7 +30,7 @@ get_header();
 			</div>
 			<div class="row g-4">
 				<?php foreach ($services as $s):
-					$img = get_the_post_thumbnail_url($s, 'large'); ?>
+					$img = get_the_post_thumbnail_url($s, 'full'); ?>
 					<div class="col-12 col-md-6 reveal-card">
 						<a href="<?php echo esc_url(get_permalink($s)); ?>"
 							class="service-card work-item bg-linear-gradient d-block overflow-hidden position-relative">

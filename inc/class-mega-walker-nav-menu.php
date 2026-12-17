@@ -103,6 +103,7 @@ class Mega_Walker_Nav_Menu extends Bootstrap_Walker_Nav_Menu
 			return '';
 		}
 
-		return wp_get_attachment_image($image_id, 'medium', false, array('alt' => '', 'loading' => 'lazy'));
+		$url = wp_get_attachment_url($image_id);
+		return $url ? '<img src="' . esc_url($url) . '" alt="" loading="lazy">' : '';
 	}
 }

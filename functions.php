@@ -1182,3 +1182,12 @@ add_action('wp_head', function () {
 		echo '<link rel="preload" href="' . esc_url($img) . '" as="image" fetchpriority="high">' . "\n";
 	}
 }, 2);
+
+/**
+ * Картинки выводятся исходным загруженным файлом: без srcset/sizes и уменьшенных копий.
+ */
+add_filter('wp_calculate_image_srcset', '__return_false');
+add_filter('wp_content_img_tag', function ($html, $context, $id) {
+	$url = $id ? wp_get_attachment_url($id) : '';
+	return $url ? preg_replace('/\ssrc="[^"]*"/', ' src="' . esc_url($url) . '"', $html, 1) : $html;
+}, 10, 3);

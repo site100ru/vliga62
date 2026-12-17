@@ -51,7 +51,7 @@ $categories = get_terms(array(
           <?php
           while (have_posts()):
             the_post();
-            $thumbnail = get_the_post_thumbnail_url(get_the_ID(), 'large') ?: get_template_directory_uri() . '/assets/img/portfolio-card.webp';
+            $thumbnail = get_the_post_thumbnail_url(get_the_ID(), 'full') ?: get_template_directory_uri() . '/assets/img/portfolio-card.webp';
             $excerpt = get_the_excerpt();
             // Ограничиваем длину описания
             $excerpt = wp_trim_words($excerpt, 10, '...');

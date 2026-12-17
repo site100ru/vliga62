@@ -17,7 +17,7 @@ function vl_home_img($file)
 	return get_template_directory_uri() . '/assets/img/home/' . $file;
 }
 
-function vl_img_url($id, $fallback = '', $size = 'large')
+function vl_img_url($id, $fallback = '', $size = 'full')
 {
 	if ($id) {
 		$url = wp_get_attachment_image_url((int) $id, $size);
@@ -108,7 +108,7 @@ function vl_services_from_menu()
 	foreach ($items as $item) {
 		if ($parent && (int) $item->menu_item_parent === $parent) {
 			$id = (int) $item->object_id;
-			$image = get_the_post_thumbnail_url($id, 'large')
+			$image = get_the_post_thumbnail_url($id, 'full')
 				?: vl_home_img(($design_images[$id] ?? 'svc-1') . '.webp');
 			$services[] = ['title' => $item->title, 'link' => $item->url, 'image_url' => $image];
 		}

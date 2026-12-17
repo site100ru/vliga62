@@ -12,7 +12,7 @@ $carousel_id = $id . '-carousel';
 $items = [];
 foreach (get_field('images') ?: [] as $img_id) {
 	$img_id = (int) $img_id;
-	$thumb = wp_get_attachment_image_url($img_id, 'large');
+	$thumb = wp_get_attachment_image_url($img_id, 'full');
 	if (!$thumb) {
 		continue;
 	}

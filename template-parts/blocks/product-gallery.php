@@ -47,7 +47,7 @@ $wrapper_id = 'galleryWrapper-' . $uid;
 						<div class="carousel-inner rounded">
 							<?php $n = 0;
 							foreach ($images as $img_id):
-								$url = wp_get_attachment_image_url($img_id, 'large');
+								$url = wp_get_attachment_image_url($img_id, 'full');
 								if (!$url) {
 									continue;
 								}

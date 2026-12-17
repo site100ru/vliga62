@@ -49,7 +49,7 @@ if (empty($ids)) {
 		<?php endif; ?>
 		<div class="row g-4">
 			<?php foreach ($ids as $child_id):
-				$img = get_the_post_thumbnail_url($child_id, 'large');
+				$img = get_the_post_thumbnail_url($child_id, 'full');
 				$name = get_the_title($child_id);
 				?>
 				<div class="col-12 col-md-6 reveal-card">

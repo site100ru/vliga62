@@ -3,7 +3,7 @@ $id = !empty($block['anchor']) ? $block['anchor'] : 'home-hero-' . $block['id'];
 $className = !empty($block['className']) ? ' ' . $block['className'] : '';
 
 $slides = get_field('slides') ?: vl_home_defaults('hero_slides');
-$logo = vl_img_url(get_field('logo'), vl_home_img('hero-logo.webp'), 'medium');
+$logo = vl_img_url(get_field('logo'), vl_home_img('hero-logo.webp'), 'full');
 $btn1_text = get_field('btn1_text') ?: 'Рассчитать проект';
 $btn1_link = get_field('btn1_link') ?: '#order';
 $btn2_text = get_field('btn2_text') ?: 'Узнать подробнее';

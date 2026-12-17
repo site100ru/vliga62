@@ -42,7 +42,7 @@ $slides = array_chunk($images, 4); // по 4 на слайд (col-xl-3)
 									if (!$url) {
 										continue;
 									}
-									$thumb = wp_get_attachment_image_url($img_id, 'large') ?: $url;
+									$thumb = wp_get_attachment_image_url($img_id, 'full') ?: $url;
 									$alt = get_post_meta($img_id, '_wp_attachment_image_alt', true);
 									?>
 									<div class="col-6 col-lg-4 col-xl-3">

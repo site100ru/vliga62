@@ -34,7 +34,7 @@ $section_class .= $background_color === 'dark' ? ' bg-image text-white' : '';
 			<div class="row g-4">
 				<?php foreach ($items as $item):
 					$img_id = $item['image'] ?? 0;
-					$img_url = $img_id ? wp_get_attachment_image_url($img_id, 'large') : '';
+					$img_url = $img_id ? wp_get_attachment_image_url($img_id, 'full') : '';
 					$title = $item['title'] ?? '';
 					$link = $item['link'] ?? '';
 					?>

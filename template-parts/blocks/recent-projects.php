@@ -73,7 +73,7 @@ $recent_projects = new WP_Query($args);
         <?php while ($recent_projects->have_posts()):
           $recent_projects->the_post();
           $project_url = get_permalink();
-          $thumbnail = get_the_post_thumbnail_url(get_the_ID(), 'large') ?: get_template_directory_uri() . '/assets/img/portfolio-card.webp';
+          $thumbnail = get_the_post_thumbnail_url(get_the_ID(), 'full') ?: get_template_directory_uri() . '/assets/img/portfolio-card.webp';
           $excerpt = get_the_excerpt();
           
           // Ограничиваем длину описания

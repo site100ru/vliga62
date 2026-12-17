@@ -14,7 +14,7 @@ $note = get_field('note') ?: 'Это общие этапы. Для каждог�
 
 		<div class="row g-4 process-steps">
 			<?php foreach ($steps as $i => $step):
-				$icon = vl_img_url($step['icon'] ?? 0, $step['icon_url'] ?? '', 'thumbnail');
+				$icon = vl_img_url($step['icon'] ?? 0, $step['icon_url'] ?? '', 'full');
 				?>
 				<div class="col-12 col-sm-6 col-lg-3 process-step reveal-card">
 					<div class="process-step__head">
