@@ -550,6 +550,14 @@
 	.service-hero__bg {
 		top: -140px;
 	}
+
+	.service-hero {
+		padding-bottom: 35px;
+	}
+
+	.service-hero .service-hero__title {
+		margin-bottom: 20px;
+	}
 }
 
 .service-hero__bg::after {
