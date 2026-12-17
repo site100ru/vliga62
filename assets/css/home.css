@@ -546,6 +546,12 @@
 	background-position: center;
 }
 
+@media (min-width: 992px) {
+	.service-hero__bg {
+		top: -140px;
+	}
+}
+
 .service-hero__bg::after {
 	content: '';
 	position: absolute;
