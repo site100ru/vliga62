@@ -18,11 +18,11 @@
 	<?php wp_body_open(); ?>
 
 	<header class="d-none d-lg-block <?php echo theme_header_class(); ?>">
-		<nav class="header-nav-top navbar navbar-expand-lg navbar-light d-none d-lg-block py-2<?php echo vl_overlay_header() ? ' bg-transparent' : ''; ?>">
+		<nav class="header-nav-top navbar navbar-expand-lg navbar-light d-none d-lg-flex py-2<?php echo vl_overlay_header() ? ' bg-transparent' : ''; ?>">
 			<div class="container">
 				<div class="collapse navbar-collapse">
 					<ul class="navbar-nav ms-auto align-items-center">
-						<li class="nav-item me-3">
+						<li class="nav-item">
 							<!-- Адрес -->
 							<div class="d-flex align-items-center gap-3 lh-1 nav-link-text">
 								<img src="<?php echo get_template_directory_uri(); ?>/assets/img/ico/location-ico.svg" />
@@ -32,7 +32,7 @@
 							</div>
 						</li>
 
-						<li class="nav-item me-3">
+						<li class="nav-item">
 							<!-- Время работы -->
 							<div class="d-flex align-items-center gap-3 lh-1 nav-link-text">
 								<img src="<?php echo get_template_directory_uri(); ?>/assets/img/ico/clock-ico.svg" />
@@ -41,7 +41,7 @@
 								</span>
 							</div>
 						</li>
-						<li class="nav-item me-3">
+						<li class="nav-item">
 							<button class="nav-link d-flex align-items-center gap-3 lh-1 p-0" data-bs-toggle="modal"
 								data-bs-target="#callbackModal">
 								<img src="<?php echo get_template_directory_uri(); ?>/assets/img/ico/callback-ico.svg" />
@@ -50,7 +50,7 @@
 						</li>
 
 						<?php foreach (array_slice(vl_contact_phones(), 0, 2) as $i => $p): ?>
-							<li class="nav-item me-3">
+							<li class="nav-item">
 								<!-- Телефон <?php echo $i + 1; ?> -->
 								<a class="top-menu-tel nav-link d-flex align-items-center gap-3 lh-1" href="<?php echo esc_attr(vl_tel_href($p['number'])); ?>">
 									<img src="<?php echo get_template_directory_uri(); ?>/assets/img/ico/mobile-phone-ico.svg" />
@@ -66,7 +66,7 @@
 		</nav>
 
 		<nav class="header-nav-bottom navbar navbar-expand-lg navbar-light py-0<?php echo vl_overlay_header() ? ' bg-transparent' : ''; ?>" id="header-nav-bottom">
-			<div class="container ps-3">
+			<div class="container">
 				<a class="navbar-brand" href="<?php echo home_url('/'); ?>">
 					<img src="<?php echo get_template_directory_uri(); ?>/assets/img/<?php echo vl_overlay_header() ? 'logo-light.webp' : 'logo-dark.webp'; ?>" />
 				</a>

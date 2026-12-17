@@ -394,12 +394,32 @@ td span {
 }
 
 .header-top .header-nav-top .ico-button {
-	padding-top: 0;
-	padding-bottom: 0;
+	padding: 0;
+}
+
+/* Отступы верхней строки как в макете: 30px между контактами, 40px до мессенджеров, 20px между ними */
+.header-top .header-nav-top .navbar-nav {
+	gap: 20px;
+}
+
+.header-top .header-nav-top .nav-item:not(:has(.ico-button)) {
+	margin-right: 10px;
+}
+
+.header-top .header-nav-top .nav-item:not(:has(.ico-button)) + .nav-item:has(.ico-button) {
+	margin-left: 10px;
+}
+
+.header-top .header-nav-top .gap-3 {
+	gap: 10px !important;
 }
 
 .header-top .header-nav-bottom {
 	min-height: 80px;
+}
+
+.header-top .header-nav-bottom .navbar-nav > li:last-child > .nav-link {
+	padding-right: 0;
 }
 
 .header-nav-top.bg-transparent {
