@@ -479,8 +479,17 @@
 	width: 16px;
 	height: 16px;
 	margin: 3px 0 0;
-	accent-color: var(--color-accent);
 	cursor: pointer;
+	/* Как в макете: серая рамка, при отметке — оранжевый квадрат без галочки */
+	appearance: none;
+	padding: 1px;
+	border: 1px solid #d9d9d9;
+	border-radius: 0;
+	background: transparent content-box;
+}
+
+.order-form__consent input[type=checkbox]:checked {
+	background-color: var(--color-accent);
 }
 
 /* Согласие — в одну строку, как в макете */

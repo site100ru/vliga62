@@ -1211,6 +1211,7 @@ td span {
 }
 
 .work-text p {
+	font-size: inherit;
 	line-height: 1.15;
 	margin-bottom: 0;
 }
@@ -1395,7 +1396,7 @@ td span {
 }
 
 .header-top .time {
-	max-width: 126px;
+	max-width: 133px;
 	font-size: 14px;
 }
 
