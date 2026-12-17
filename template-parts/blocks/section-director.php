@@ -58,7 +58,7 @@ $text_class = $text_alignment === 'right' ? 'text-md-end' : 'text-md-start';
                         <h4 class="section-director-position"><?php echo esc_html($director_position); ?></h4>
                     <?php endif; ?>
 					
-                    <img src="<?php echo get_template_directory_uri(); ?>/assets/img/ico/points.png"
+                    <img src="<?php echo get_template_directory_uri(); ?>/assets/img/ico/points.webp"
                         class="img-fluid section-director-points" alt="" />
 
                     <?php if (!empty($director_text)): ?>

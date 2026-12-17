@@ -214,8 +214,8 @@ function theme_enqueue_styles_scripts()
 		// Локализуем скрипт, передаем переменные
 		wp_localize_script('logo-switch', 'themeVars', array(
 			'templateUrl' => get_template_directory_uri(),
-			'lightLogo' => get_template_directory_uri() . '/assets/img/logo-light.png',
-			'darkLogo' => get_template_directory_uri() . '/assets/img/logo-dark.png'
+			'lightLogo' => get_template_directory_uri() . '/assets/img/logo-light.webp',
+			'darkLogo' => get_template_directory_uri() . '/assets/img/logo-dark.webp'
 		));
 
 		// Подключаем скрипт
@@ -1168,3 +1168,17 @@ function vl_footer_opt($name)
 }
 
 require_once get_template_directory() . '/inc/contacts.php';
+
+/**
+ * Предзагрузка шрифтов и фона первого экрана — чтобы первый экран не «догружался» на глазах
+ */
+add_action('wp_head', function () {
+	$dir = get_template_directory_uri() . '/assets/fonts/';
+	foreach (['CenturyGothic/centurygothic.ttf', 'CenturyGothic/centurygothic_bold.ttf', 'uncage/UNCAGE-4.ttf'] as $font) {
+		echo '<link rel="preload" href="' . esc_url($dir . $font) . '" as="font" type="font/ttf" crossorigin>' . "\n";
+	}
+	$img = is_singular('service') ? get_the_post_thumbnail_url(get_queried_object_id(), 'full') : (is_front_page() ? vl_home_img('hero-1.webp') : '');
+	if ($img) {
+		echo '<link rel="preload" href="' . esc_url($img) . '" as="image" fetchpriority="high">' . "\n";
+	}
+}, 2);

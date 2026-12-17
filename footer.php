@@ -11,7 +11,7 @@
 		<div class="row align-items-center">
 			<div class="col-xl-2">
 				<a href="<?php echo home_url('/'); ?>">
-					<img id="navbar-brand-img" src="<?php echo get_template_directory_uri(); ?>/assets/img/logo-light.png"
+					<img id="navbar-brand-img" src="<?php echo get_template_directory_uri(); ?>/assets/img/logo-light.webp"
 						class="img-fluid" />
 				</a>
 			</div>
@@ -152,7 +152,7 @@
 		<div class="row">
 			<div class="col py-5">
 				<a href="<?php echo home_url('/'); ?>">
-					<img id="navbar-brand-img" src="<?php echo get_template_directory_uri(); ?>/assets/img/logo-light.png"
+					<img id="navbar-brand-img" src="<?php echo get_template_directory_uri(); ?>/assets/img/logo-light.webp"
 						class="img-fluid" />
 				</a>
 				<ul class="ps-0 pt-5 pt-md-3 pb-2 navbar-nav">

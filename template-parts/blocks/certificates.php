@@ -60,7 +60,7 @@ $certificate_slides = array_chunk($certificates, $items_per_slide);
     <!-- Заголовок -->
     <div class="section-title text-center mb-5">
       <h3 class="<?php echo esc_attr($title_class); ?>"><?php echo esc_html($section_title); ?></h3>
-      <img src="<?php echo get_template_directory_uri(); ?>/assets/img/ico/points.png" alt="Декоративные точки"
+      <img src="<?php echo get_template_directory_uri(); ?>/assets/img/ico/points.webp" alt="Декоративные точки"
         class="img-fluid" />
     </div>
 

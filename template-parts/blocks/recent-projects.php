@@ -64,7 +64,7 @@ $recent_projects = new WP_Query($args);
   <div class="container">
     <div class="section-title text-center mb-5">
       <h3 class="<?php echo esc_attr($title_class); ?>"><?php echo esc_html($section_title); ?></h3>
-      <img src="<?php echo get_template_directory_uri(); ?>/assets/img/ico/points.png" alt="Декоративные точки"
+      <img src="<?php echo get_template_directory_uri(); ?>/assets/img/ico/points.webp" alt="Декоративные точки"
         class="img-fluid" />
     </div>
     
@@ -73,7 +73,7 @@ $recent_projects = new WP_Query($args);
         <?php while ($recent_projects->have_posts()):
           $recent_projects->the_post();
           $project_url = get_permalink();
-          $thumbnail = get_the_post_thumbnail_url(get_the_ID(), 'large') ?: get_template_directory_uri() . '/assets/img/portfolio-card.jpg';
+          $thumbnail = get_the_post_thumbnail_url(get_the_ID(), 'large') ?: get_template_directory_uri() . '/assets/img/portfolio-card.webp';
           $excerpt = get_the_excerpt();
           
           // Ограничиваем длину описания
@@ -100,7 +100,7 @@ $recent_projects = new WP_Query($args);
     ?>
     
     <div class="text-center mt-5">
-      <a href="<?php echo esc_url(home_url('/portfolio/')); ?>" class="btn btn-primary px-4 py-2"><?php echo esc_html($button_text); ?></a>
+      <a href="<?php echo esc_url(home_url('/portfolio/')); ?>" class="btn btn-primary"><?php echo esc_html($button_text); ?></a>
     </div>
   </div>
 </section>

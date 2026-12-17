@@ -28,13 +28,19 @@
 }
 
 .btn-outline-accent {
+	--bs-btn-padding-y: 13px;
 	--bs-btn-color: var(--color-accent);
+	--bs-btn-border-width: 1px;
+	--bs-btn-border-color: var(--color-accent);
 	--bs-btn-hover-color: #fff;
 	--bs-btn-hover-bg: var(--color-accent);
-	--bs-btn-active-bg: var(--color-accent-hover);
+	--bs-btn-hover-border-color: var(--color-accent);
 	--bs-btn-active-color: #fff;
-	border: 1px solid var(--color-accent);
-	transition: background-color 0.3s ease, color 0.3s ease;
+	--bs-btn-active-bg: var(--color-accent-active);
+	--bs-btn-active-border-color: var(--color-accent-active);
+	--bs-btn-disabled-color: var(--color-accent);
+	--bs-btn-disabled-border-color: var(--color-accent);
+	transition: background-color 0.3s ease, border-color 0.3s ease, color 0.3s ease;
 }
 
 .home-hero #carouselMain {
@@ -92,9 +98,11 @@
 	margin-top: 30px;
 }
 
+.home-hero .carousel-buttons {
+	align-items: center;
+}
+
 .home-hero .carousel-buttons .btn {
-	--bs-btn-padding-x: 20px;
-	--bs-btn-padding-y: 14px;
 	min-width: 200px;
 }
 
@@ -102,6 +110,15 @@
 .home-hero .carousel-control-next {
 	width: 10%;
 	padding-top: var(--header-height);
+}
+
+/* Стрелки по макету — посередине полей по бокам от контейнера 1296px */
+@media (min-width: 1400px) {
+	.home-hero .carousel-control-prev,
+	.home-hero .carousel-control-next {
+		width: calc((100% - 1296px) / 2);
+		padding-top: 0;
+	}
 }
 
 .delay-3 {
@@ -290,9 +307,18 @@
 }
 
 .section-order__image {
+	position: relative;
 	flex: 1 1 auto;
 	background-size: cover;
 	background-position: center;
+}
+
+/* Затемнение фото 10%, как в макете */
+.section-order__image::after {
+	content: '';
+	position: absolute;
+	inset: 0;
+	background: rgba(0, 0, 0, 0.1);
 }
 
 .order-form {
@@ -399,30 +425,22 @@
 	white-space: nowrap;
 }
 
+/* По макету: «Прикрепить файл» 140×35, «Рассчитать стоимость» 209×45 */
 .order-form__file .btn {
-	--bs-btn-padding-x: 10px;
-	--bs-btn-padding-y: 6px;
+	--bs-btn-padding-x: 10.5px;
+	--bs-btn-padding-y: 7.5px;
 	margin: 0;
 }
 
 .order-form__submit {
 	--bs-btn-padding-x: 30px;
-	--bs-btn-padding-y: 12px;
+	--bs-btn-padding-y: 12.5px;
 }
 
 .order-form__messengers {
 	display: flex;
 	gap: 20px;
 	padding-top: 10px;
-}
-
-.order-form__messengers a {
-	transition: opacity 0.3s ease, transform 0.3s ease;
-}
-
-.order-form__messengers a:hover {
-	opacity: 0.85;
-	transform: translateY(-2px);
 }
 
 .order-form__consent {
@@ -463,6 +481,14 @@
 	margin: 3px 0 0;
 	accent-color: var(--color-accent);
 	cursor: pointer;
+}
+
+/* Согласие — в одну строку, как в макете */
+@media (min-width: 577px) {
+	.order-form__consent {
+		max-width: none;
+		white-space: nowrap;
+	}
 }
 
 @media (max-width: 1400px) {
@@ -527,9 +553,9 @@
 }
 
 .service-hero__logo {
-	width: 160px;
+	width: 210px;
 	height: auto;
-	max-width: 35vw;
+	max-width: 40vw;
 	margin-bottom: 10px;
 }
 
@@ -542,8 +568,6 @@
 }
 
 .service-hero__content .btn {
-	--bs-btn-padding-x: 20px;
-	--bs-btn-padding-y: 14px;
 	min-width: 200px;
 }
 

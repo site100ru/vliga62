@@ -49,7 +49,7 @@ $posts_per_page = get_option('posts_per_page', 9);
     <div class="container">
       <div class="section-title text-center mb-5">
         <h1 class="text-dark"><?php echo esc_html($term_name); ?></h1>
-        <img src="<?php echo get_template_directory_uri(); ?>/assets/img/ico/points.png" alt="Декоративные точки"
+        <img src="<?php echo get_template_directory_uri(); ?>/assets/img/ico/points.webp" alt="Декоративные точки"
           class="img-fluid" />
       </div>
 
@@ -64,7 +64,7 @@ $posts_per_page = get_option('posts_per_page', 9);
           <?php
           while (have_posts()):
             the_post();
-            $thumbnail = get_the_post_thumbnail_url(get_the_ID(), 'large') ?: get_template_directory_uri() . '/assets/img/portfolio-card.jpg';
+            $thumbnail = get_the_post_thumbnail_url(get_the_ID(), 'large') ?: get_template_directory_uri() . '/assets/img/portfolio-card.webp';
             $excerpt = get_the_excerpt();
             // Ограничиваем длину описания
             $excerpt = wp_trim_words($excerpt, 10, '...');

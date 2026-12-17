@@ -54,7 +54,7 @@ if ($columns_count === '2') {
         </h3>
       <?php endif; ?>
 
-      <img src="<?php echo get_template_directory_uri(); ?>/assets/img/ico/points.png" class="img-fluid" alt="" />
+      <img src="<?php echo get_template_directory_uri(); ?>/assets/img/ico/points.webp" class="img-fluid" alt="" />
     </div>
 
     <?php if (!empty($advantages) && is_array($advantages)): ?>

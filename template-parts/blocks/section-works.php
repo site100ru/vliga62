@@ -25,7 +25,7 @@ $section_class .= $background_color === 'dark' ? ' bg-image text-white' : '';
 				<h3 class="<?php echo $background_color === 'dark' ? 'text-white' : 'text-dark'; ?>">
 					<?php echo esc_html($section_title); ?>
 				</h3>
-				<img src="<?php echo esc_url(get_template_directory_uri()); ?>/assets/img/ico/points.png" alt=""
+				<img src="<?php echo esc_url(get_template_directory_uri()); ?>/assets/img/ico/points.webp" alt=""
 					class="img-fluid" />
 			</div>
 		<?php endif; ?>

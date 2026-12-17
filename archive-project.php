@@ -42,7 +42,7 @@ $categories = get_terms(array(
     <div class="container">
       <div class="section-title text-center mb-5">
         <h1 class="text-dark">Наши проекты</h1>
-        <img src="<?php echo get_template_directory_uri(); ?>/assets/img/ico/points.png" alt="Декоративные точки"
+        <img src="<?php echo get_template_directory_uri(); ?>/assets/img/ico/points.webp" alt="Декоративные точки"
           class="img-fluid" />
       </div>
 
@@ -51,7 +51,7 @@ $categories = get_terms(array(
           <?php
           while (have_posts()):
             the_post();
-            $thumbnail = get_the_post_thumbnail_url(get_the_ID(), 'large') ?: get_template_directory_uri() . '/assets/img/portfolio-card.jpg';
+            $thumbnail = get_the_post_thumbnail_url(get_the_ID(), 'large') ?: get_template_directory_uri() . '/assets/img/portfolio-card.webp';
             $excerpt = get_the_excerpt();
             // Ограничиваем длину описания
             $excerpt = wp_trim_words($excerpt, 10, '...');

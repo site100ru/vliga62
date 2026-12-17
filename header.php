@@ -18,7 +18,7 @@
 	<?php wp_body_open(); ?>
 
 	<header class="d-none d-lg-block <?php echo theme_header_class(); ?>">
-		<nav class="header-nav-top navbar navbar-expand-lg navbar-light d-none d-lg-block py-2">
+		<nav class="header-nav-top navbar navbar-expand-lg navbar-light d-none d-lg-block py-2<?php echo vl_overlay_header() ? ' bg-transparent' : ''; ?>">
 			<div class="container">
 				<div class="collapse navbar-collapse">
 					<ul class="navbar-nav ms-auto align-items-center">
@@ -65,10 +65,10 @@
 			</div>
 		</nav>
 
-		<nav class="header-nav-bottom navbar navbar-expand-lg navbar-light py-0" id="header-nav-bottom">
+		<nav class="header-nav-bottom navbar navbar-expand-lg navbar-light py-0<?php echo vl_overlay_header() ? ' bg-transparent' : ''; ?>" id="header-nav-bottom">
 			<div class="container ps-3">
 				<a class="navbar-brand" href="<?php echo home_url('/'); ?>">
-					<img src="<?php echo get_template_directory_uri(); ?>/assets/img/logo-dark.png" />
+					<img src="<?php echo get_template_directory_uri(); ?>/assets/img/<?php echo vl_overlay_header() ? 'logo-light.webp' : 'logo-dark.webp'; ?>" />
 				</a>
 
 				<div class="d-flex d-lg-none flex-column top-menu-tel-wrapper gap-1 my-2">
@@ -154,7 +154,7 @@
 		<nav class="header-nav-bottom navbar navbar-expand-lg navbar-light py-lg-0">
 			<div class="container">
 				<a class="navbar-brand" href="<?php echo home_url('/'); ?>">
-					<img src="<?php echo get_template_directory_uri(); ?>/assets/img/logo-dark.png" />
+					<img src="<?php echo get_template_directory_uri(); ?>/assets/img/logo-dark.webp" />
 				</a>
 
 				<div class="d-none d-sm-block d-lg-none flex-column top-menu-tel-wrapper gap-1 my-2">

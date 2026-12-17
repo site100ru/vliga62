@@ -54,7 +54,7 @@ if (!function_exists('clean_wysiwyg_content')) {
           </h3>
         <?php endif; ?>
 
-        <img src="<?php echo get_template_directory_uri(); ?>/assets/img/ico/points.png"
+        <img src="<?php echo get_template_directory_uri(); ?>/assets/img/ico/points.webp"
           class="img-fluid section-director-points" alt="" />
       </div>
     <?php endif; ?>

@@ -47,7 +47,7 @@ function vl_home_defaults($key)
 				],
 				[
 					'image_url' => vl_home_img('hero-2.webp'),
-					'title' => 'Промышленный демонтаж',
+					'title' => 'Комплексный демонтаж промышленных объектов',
 					'service' => vl_service_id('promyshlennyy-demontazh'),
 					'btn2_link' => vl_service_link('promyshlennyy-demontazh', vl_page_link('demontazhnye-raboty-lyuboy-slozhnosti-ruchnoy-demontazh-mekhanizirovannyy-spetstekhnikoy', '#services')),
 				],
@@ -84,10 +84,10 @@ function vl_home_defaults($key)
 
 		case 'process':
 			return [
-				['icon_url' => vl_home_img('ico-step-1.png'), 'title' => 'Получение ТЗ, помощь в оформлении', 'text' => 'Изучаем Ваше ТЗ и документацию, уточняем подробности. При необходимости выезжаем на место.'],
-				['icon_url' => vl_home_img('ico-step-2.png'), 'title' => 'Аналитика и сбор информации', 'text' => 'Собираем всю необходимую информацию, анализируем, находим оптимальные решения.'],
-				['icon_url' => vl_home_img('ico-step-3.png'), 'title' => 'Подготовка плана работ и согласование', 'text' => 'Согласовываем все этапы, получаем все необходимые разрешения.'],
-				['icon_url' => vl_home_img('ico-step-4.png'), 'title' => 'Реализация проекта', 'text' => 'Реализуем проект с учетом всех особенностей, поэтапным контролем и нацеливанием на конечный быстрый результат.'],
+				['icon_url' => vl_home_img('ico-step-1.webp'), 'title' => 'Получение ТЗ, помощь в оформлении', 'text' => 'Изучаем Ваше ТЗ и документацию, уточняем подробности. При необходимости выезжаем на место.'],
+				['icon_url' => vl_home_img('ico-step-2.webp'), 'title' => 'Аналитика и сбор информации', 'text' => 'Собираем всю необходимую информацию, анализируем, находим оптимальные решения.'],
+				['icon_url' => vl_home_img('ico-step-3.webp'), 'title' => 'Подготовка плана работ и согласование', 'text' => 'Согласовываем все этапы, получаем все необходимые разрешения.'],
+				['icon_url' => vl_home_img('ico-step-4.webp'), 'title' => 'Реализация проекта', 'text' => 'Реализуем проект с учетом всех особенностей, поэтапным контролем и нацеливанием на конечный быстрый результат.'],
 			];
 	}
 	return null;

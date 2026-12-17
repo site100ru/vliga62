@@ -40,7 +40,7 @@ $right_arrow = get_field('right_arrow');
           <?php echo esc_html($title); ?>
         </h3>
 
-        <img src="<?php echo get_template_directory_uri(); ?>/assets/img/ico/points.png" class="img-fluid" alt="" />
+        <img src="<?php echo get_template_directory_uri(); ?>/assets/img/ico/points.webp" class="img-fluid" alt="" />
 
       </div>
     <?php endif; ?>

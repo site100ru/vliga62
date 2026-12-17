@@ -62,7 +62,7 @@ $contacts_title = get_field('contacts_title', 'option') ?: 'Контакты';
 
     <div class="section-title text-center mb-5">
       <h3 class="text-dark"><?php echo esc_html($contacts_title); ?></h3>
-      <img src="<?php echo get_template_directory_uri(); ?>/assets/img/ico/points.png"
+      <img src="<?php echo get_template_directory_uri(); ?>/assets/img/ico/points.webp"
         class="img-fluid section-director-points" alt="" />
     </div>
 
@@ -163,7 +163,7 @@ $contacts_title = get_field('contacts_title', 'option') ?: 'Контакты';
     <!-- Социальные сети -->
     <?php if (vl_contact_links()): ?>
       <div class="d-flex justify-content-center gap-4 flex-wrap">
-        <?php vl_contact_icons(false, 'd-inline-block', false); ?>
+        <?php vl_contact_icons(false, 'd-inline-block ico-button', false); ?>
       </div>
     <?php endif; ?>
   </div>
