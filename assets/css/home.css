@@ -677,6 +677,13 @@
 	.home-hero .carousel-fade .active.carousel-item-end {
 		transition: opacity 0s 0.8s;
 	}
+
+	/* Текст уходящего слайда гаснет сразу, не дожидаясь конца перехода */
+	.home-hero .carousel-fade .active.carousel-item-start .carousel-content,
+	.home-hero .carousel-fade .active.carousel-item-end .carousel-content {
+		opacity: 0;
+		transition: opacity 0.3s ease;
+	}
 }
 
 /* Текст слайда появляется сразу вместе со сменой слайда */
