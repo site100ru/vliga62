@@ -1582,7 +1582,6 @@ td span {
 	}
 }
 
-/* Мобильное меню: раскрытый список не выше экрана, прокручивается внутри */
 @media (max-width: 991.98px) {
 	#mobail-header-collapse,
 	#sliding-header-collapse {
@@ -1591,6 +1590,6 @@ td span {
 		overflow-y: auto;
 		overscroll-behavior: contain;
 		-webkit-overflow-scrolling: touch;
-		padding-bottom: 72px; /* чтобы низ меню не прятался под плавающими иконками мессенджеров */
+		padding-bottom: 12px;
 	}
 }
