@@ -174,6 +174,8 @@ if (defined('JETPACK__VERSION')) {
 }
 
 require_once get_template_directory() . '/inc/class-bootstrap-walker-nav-menu.php';
+require_once get_template_directory() . '/inc/class-mega-walker-nav-menu.php';
+require_once get_template_directory() . '/inc/services.php';
 
 /**
  * Подключение стилей и скриптов
@@ -221,6 +223,20 @@ function theme_enqueue_styles_scripts()
 	}
 }
 add_action('wp_enqueue_scripts', 'theme_enqueue_styles_scripts');
+
+/**
+ * Стили темы в редакторе Gutenberg
+ */
+add_action('after_setup_theme', function () {
+	add_theme_support('editor-styles');
+	add_editor_style(array(
+		'assets/css/bootstrap.min.css',
+		'assets/css/font.css',
+		'assets/css/theme.css',
+		'assets/css/home.css',
+		'assets/css/editor.css',
+	));
+});
 
 /**
  * Регистрация меню сайта

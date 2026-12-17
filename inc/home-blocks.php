@@ -48,22 +48,26 @@ function vl_home_defaults($key)
 				[
 					'image_url' => vl_home_img('hero-2.webp'),
 					'title' => 'Промышленный демонтаж',
-					'btn2_link' => vl_page_link('demontazhnye-raboty-lyuboy-slozhnosti-ruchnoy-demontazh-mekhanizirovannyy-spetstekhnikoy', '#services'),
+					'service' => vl_service_id('promyshlennyy-demontazh'),
+					'btn2_link' => vl_service_link('promyshlennyy-demontazh', vl_page_link('demontazhnye-raboty-lyuboy-slozhnosti-ruchnoy-demontazh-mekhanizirovannyy-spetstekhnikoy', '#services')),
 				],
 				[
 					'image_url' => vl_home_img('hero-3.webp'),
 					'title' => 'Строительство промышленных дорог и площадок',
-					'btn2_link' => vl_page_link('asfaltirovka-and-blagoustroystvo', '#services'),
+					'service' => vl_service_id('stroitelstvo-promyshlennykh-dorog-i-ploshchadok'),
+					'btn2_link' => vl_service_link('stroitelstvo-promyshlennykh-dorog-i-ploshchadok', vl_page_link('asfaltirovka-and-blagoustroystvo', '#services')),
 				],
 				[
 					'image_url' => vl_home_img('hero-4.webp'),
 					'title' => 'Обеспечение строительной площадки',
-					'btn2_link' => vl_page_link('arenda-spetstekhniki', '#services'),
+					'service' => vl_service_id('obespechenie-stroitelnoy-ploshchadki'),
+					'btn2_link' => vl_service_link('obespechenie-stroitelnoy-ploshchadki', vl_page_link('arenda-spetstekhniki', '#services')),
 				],
 				[
 					'image_url' => vl_home_img('hero-5.webp'),
 					'title' => 'Обращение с промышленными отходами',
-					'btn2_link' => vl_page_link('vyvoz-and-utilizatsiya-otkhodov', '#services'),
+					'service' => vl_service_id('obrashchenie-s-promyshlennymi-otkhodami'),
+					'btn2_link' => vl_service_link('obrashchenie-s-promyshlennymi-otkhodami', vl_page_link('vyvoz-and-utilizatsiya-otkhodov', '#services')),
 				],
 			];
 
@@ -127,6 +131,10 @@ add_action('acf/init', function () {
 		'section-text' => ['Секция Текст с кнопкой', 'text', ['о компании', 'текст']],
 		'section-process' => ['Секция Как мы работаем', 'editor-ol', ['этапы', 'процесс']],
 		'section-order' => ['Секция Рассчитаем стоимость (форма)', 'feedback', ['форма', 'заявка', 'расчет']],
+		'service-hero' => ['Услуга: шапка с заголовком', 'cover-image', ['услуга', 'hero', 'шапка']],
+		'service-content' => ['Услуга: текст', 'editor-paragraph', ['услуга', 'текст'], ['jsx' => true]],
+		'service-children' => ['Услуга: подуслуги (плитки)', 'grid-view', ['услуга', 'подуслуги', 'плитки']],
+		'service-gallery' => ['Услуга: картинки (с увеличением)', 'format-gallery', ['услуга', 'картинки', 'галерея', 'фото']],
 	];
 	$css = get_template_directory_uri() . '/assets/css/home.css?v=' . filemtime(get_template_directory() . '/assets/css/home.css');
 	foreach ($blocks as $name => $b) {
@@ -138,7 +146,7 @@ add_action('acf/init', function () {
 			'icon' => $b[1],
 			'keywords' => $b[2],
 			'mode' => 'preview',
-			'supports' => ['align' => false, 'mode' => true, 'anchor' => true],
+			'supports' => ['align' => false, 'mode' => true, 'anchor' => true] + ($b[3] ?? []),
 			'enqueue_style' => $css,
 		]);
 	}
@@ -167,10 +175,11 @@ add_action('acf/init', function () {
 				'button_label' => 'Добавить слайд',
 				'instructions' => $hint,
 				'sub_fields' => [
-					['key' => 'field_vl_hh_s_image', 'label' => 'Фон', 'name' => 'image', 'type' => 'image', 'return_format' => 'id', 'preview_size' => 'medium'],
-					['key' => 'field_vl_hh_s_title', 'label' => 'Заголовок', 'name' => 'title', 'type' => 'text'],
+					['key' => 'field_vl_hh_s_service', 'label' => 'Услуга', 'name' => 'service', 'type' => 'post_object', 'post_type' => ['service'], 'return_format' => 'id', 'ui' => 1, 'allow_null' => 1, 'instructions' => 'Фон слайда — картинка записи услуги, ссылка «Узнать подробнее» — на услугу.'],
+					['key' => 'field_vl_hh_s_image', 'label' => 'Фон', 'name' => 'image', 'type' => 'image', 'return_format' => 'id', 'preview_size' => 'medium', 'instructions' => 'Только для слайда без услуги.', 'conditional_logic' => [[['field' => 'field_vl_hh_s_service', 'operator' => '==empty']]]],
+					['key' => 'field_vl_hh_s_title', 'label' => 'Заголовок', 'name' => 'title', 'type' => 'text', 'instructions' => 'Пусто — название услуги.'],
 					['key' => 'field_vl_hh_s_text', 'label' => 'Описание', 'name' => 'text', 'type' => 'textarea', 'rows' => 2],
-					['key' => 'field_vl_hh_s_btn2_link', 'label' => 'Ссылка «Узнать подробнее»', 'name' => 'btn2_link', 'type' => 'text'],
+					['key' => 'field_vl_hh_s_btn2_link', 'label' => 'Ссылка «Узнать подробнее»', 'name' => 'btn2_link', 'type' => 'text', 'instructions' => 'Только для слайда без услуги.', 'conditional_logic' => [[['field' => 'field_vl_hh_s_service', 'operator' => '==empty']]]],
 				],
 			],
 		],
@@ -255,6 +264,47 @@ add_action('acf/init', function () {
 			['key' => 'field_vl_rp_projects', 'label' => 'Выбрать проекты вручную', 'name' => 'projects', 'type' => 'post_object', 'post_type' => ['project'], 'multiple' => 1, 'return_format' => 'id', 'ui' => 1, 'allow_null' => 1, 'instructions' => 'Пусто — последние проекты (с учётом категории). Порядок — как выбран.'],
 		],
 		'location' => vl_block_location('acf/recent-projects'),
+	]);
+
+	acf_add_local_field_group([
+		'key' => 'group_vl_service_hero',
+		'title' => 'Услуга: шапка',
+		'fields' => [
+			['key' => 'field_vl_sh_title', 'label' => 'Заголовок', 'name' => 'title', 'type' => 'text', 'instructions' => 'Пусто — название услуги.'],
+			['key' => 'field_vl_sh_btn_text', 'label' => 'Кнопка: текст', 'name' => 'btn_text', 'type' => 'text', 'placeholder' => 'Рассчитать проект'],
+			['key' => 'field_vl_sh_btn_link', 'label' => 'Кнопка: ссылка', 'name' => 'btn_link', 'type' => 'text', 'placeholder' => '#order'],
+			['key' => 'field_vl_sh_breadcrumbs', 'label' => 'Хлебные крошки под шапкой', 'name' => 'show_breadcrumbs', 'type' => 'true_false', 'ui' => 1, 'default_value' => 1, 'instructions' => 'Строятся автоматически: Услуги / родительская услуга / эта услуга.'],
+		],
+		'location' => vl_block_location('acf/service-hero'),
+	]);
+
+	acf_add_local_field_group([
+		'key' => 'group_vl_service_content',
+		'title' => 'Услуга: текст',
+		'fields' => [
+			['key' => 'field_vl_sc_title', 'label' => 'Заголовок секции', 'name' => 'section_title', 'type' => 'text', 'instructions' => 'Пусто — без заголовка. Содержимое (абзацы, списки, картинки, колонки) добавляется обычными блоками внутри этой секции.'],
+		],
+		'location' => vl_block_location('acf/service-content'),
+	]);
+
+	acf_add_local_field_group([
+		'key' => 'group_vl_service_children',
+		'title' => 'Услуга: подуслуги',
+		'fields' => [
+			['key' => 'field_vl_sch_title', 'label' => 'Заголовок секции', 'name' => 'section_title', 'type' => 'text', 'instructions' => 'Пусто — без заголовка.'],
+			['key' => 'field_vl_sch_items', 'label' => 'Услуги', 'name' => 'items', 'type' => 'relationship', 'post_type' => ['service'], 'filters' => ['search'], 'return_format' => 'id', 'instructions' => 'Пусто — дочерние услуги этой услуги (по полю «Порядок» в свойствах записи). Плитка: картинка услуги и название.'],
+		],
+		'location' => vl_block_location('acf/service-children'),
+	]);
+
+	acf_add_local_field_group([
+		'key' => 'group_vl_service_gallery',
+		'title' => 'Услуга: картинки',
+		'fields' => [
+			['key' => 'field_vl_sg_title', 'label' => 'Заголовок секции', 'name' => 'section_title', 'type' => 'text', 'instructions' => 'Пусто — без заголовка.'],
+			['key' => 'field_vl_sg_images', 'label' => 'Картинки', 'name' => 'images', 'type' => 'gallery', 'return_format' => 'id', 'preview_size' => 'medium', 'insert' => 'append', 'library' => 'all', 'instructions' => 'Подпись на плитке и в окне — «Атрибут alt» картинки (в медиатеке). По клику фото открывается в окне.'],
+		],
+		'location' => vl_block_location('acf/service-gallery'),
 	]);
 }, 20);
 

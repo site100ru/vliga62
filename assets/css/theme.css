@@ -1308,8 +1308,8 @@ td span {
 
 
 
-#carouselMain .carousel-item {
-  transition-duration: 1.5s; 
+#carouselMain:not(.carousel-fade) .carousel-item {
+  transition-duration: 1.5s;
 }
 
 
@@ -1396,4 +1396,124 @@ td span {
 .form-check-input:checked {
 	border-color: var(--color-accent);
 	background-color: var(--color-accent);
+}
+
+/*** MEGA MENU (3 уровня) ***/
+.mega-menu {
+	--mega-gap: 24px;
+	background-color: #f5f5f5;
+	border: none;
+	border-radius: 5px;
+	box-shadow: 0 4px 4px rgba(0, 0, 0, 0.1);
+	padding: 15px 12px;
+	list-style: none;
+}
+
+.mega-menu.show {
+	display: grid;
+	grid-template-columns: repeat(4, minmax(0, 1fr));
+	gap: var(--mega-gap);
+}
+
+.mega-menu-col {
+	display: flex;
+	flex-direction: column;
+	gap: 15px;
+	min-width: 0;
+}
+
+.mega-menu-head {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	color: #4b4b4b;
+	text-decoration: none;
+	transition: color 0.5s ease;
+}
+
+.mega-menu-img {
+	flex: 0 0 85px;
+	width: 85px;
+	height: 57px;
+	border-radius: 3px;
+	overflow: hidden;
+}
+
+.mega-menu-img img {
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	display: block;
+}
+
+.mega-menu-title {
+	font-weight: 700;
+	font-size: 14px;
+	line-height: 1.2;
+	text-transform: uppercase;
+}
+
+.mega-menu-links {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+}
+
+.mega-menu-link {
+	display: block;
+	font-size: 14px;
+	line-height: 1.15;
+	color: #4b4b4b;
+	text-decoration: none;
+	transition: color 0.5s ease;
+}
+
+.mega-menu-head:hover,
+.mega-menu-head.active,
+.mega-menu-link:hover,
+.mega-menu-link.active {
+	color: var(--color-accent);
+}
+
+@media (min-width: 992px) {
+	.navbar .navbar-nav .mega-dropdown {
+		position: static;
+	}
+
+	.navbar .navbar-nav .mega-menu.dropdown-menu {
+		left: 50%;
+		right: auto;
+		transform: translateX(-50%);
+		width: min(1320px, calc(100vw - 24px));
+		margin-top: 0;
+	}
+}
+
+@media (max-width: 991.98px) {
+	.mega-menu.show {
+		grid-template-columns: 1fr;
+		gap: 16px;
+	}
+
+	.mega-menu-img {
+		flex-basis: 60px;
+		width: 60px;
+		height: 40px;
+	}
+}
+
+/* Мобильное меню: раскрытый список не выше экрана, прокручивается внутри */
+@media (max-width: 991.98px) {
+	#mobail-header-collapse,
+	#sliding-header-collapse {
+		max-height: calc(100vh - var(--header-height) - 16px);
+		max-height: calc(100dvh - var(--header-height) - 16px);
+		overflow-y: auto;
+		overscroll-behavior: contain;
+		-webkit-overflow-scrolling: touch;
+		padding-bottom: 72px; /* чтобы низ меню не прятался под плавающими иконками мессенджеров */
+	}
 }

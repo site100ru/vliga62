@@ -1,0 +1,43 @@
+/* Стили редактора Gutenberg (подключаются через add_editor_style, WP сам ограничивает их областью контента) */
+
+/* ACF-блоки — на всю ширину, как на сайте */
+.wp-block[data-type^="acf/"] {
+	max-width: none;
+	margin-top: 0;
+	margin-bottom: 0;
+}
+
+/* Заголовок записи */
+.editor-post-title,
+.editor-post-title__input {
+	max-width: 1320px;
+	margin: 30px auto;
+	padding: 0 12px;
+	font-size: 32px;
+	color: #212529;
+	text-transform: none;
+}
+
+/* Обычные блоки внутри «Услуга: текст» — на ширину контейнера */
+.service-content__body .wp-block {
+	max-width: none;
+}
+
+/* Ссылки и кнопки в превью блоков не кликаются */
+.wp-block[data-type^="acf/"] a {
+	pointer-events: none;
+}
+
+/* Анимации появления — сразу видимы */
+.animate-up,
+[data-sr-id] {
+	opacity: 1 !important;
+	visibility: visible !important;
+	transform: none !important;
+}
+
+/* Выделенный ACF-блок */
+.wp-block[data-type^="acf/"].is-selected {
+	outline: 2px dashed #d5a148;
+	outline-offset: -2px;
+}

@@ -492,3 +492,20 @@ acf_add_local_field_group([
 ]);
 
 } // vl_register_gh_fallback_groups
+
+// Картинка пункта основного меню (колонка мегаменю, 2-й уровень)
+acf_add_local_field_group([
+	'key' => 'group_vl_menu_item_image',
+	'title' => 'Пункт меню',
+	'fields' => [
+		[
+			'key' => 'field_vl_menu_item_image',
+			'label' => 'Картинка (для пунктов 2-го уровня в мегаменю)',
+			'name' => 'menu_item_image',
+			'type' => 'image',
+			'return_format' => 'id',
+			'preview_size' => 'thumbnail',
+		],
+	],
+	'location' => [[['param' => 'nav_menu_item', 'operator' => '==', 'value' => 'location/primary-menu']]],
+]);

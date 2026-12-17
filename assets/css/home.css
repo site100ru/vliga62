@@ -492,3 +492,282 @@
 		gap: 20px;
 	}
 }
+
+
+/*** УСЛУГИ ***/
+.service-hero {
+	position: relative;
+	height: 500px;
+	display: flex;
+	align-items: center;
+	overflow: hidden;
+	background-color: #323232;
+}
+
+.service-hero__bg {
+	position: absolute;
+	inset: 0;
+	background-size: cover;
+	background-position: center;
+}
+
+.service-hero__bg::after {
+	content: '';
+	position: absolute;
+	inset: 0;
+	background: linear-gradient(180deg, rgba(0, 0, 0, 0.6) 0%, rgba(0, 0, 0, 0.45) 100%);
+}
+
+.service-hero__content {
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	max-width: 1100px;
+}
+
+.service-hero__logo {
+	width: 160px;
+	height: auto;
+	max-width: 35vw;
+	margin-bottom: 10px;
+}
+
+.service-hero__title {
+	font-family: var(--font5);
+	font-weight: 700;
+	color: #fff;
+	margin-bottom: 30px;
+	line-height: 1.1;
+}
+
+.service-hero__content .btn {
+	--bs-btn-padding-x: 20px;
+	--bs-btn-padding-y: 14px;
+	min-width: 200px;
+}
+
+.service-breadcrumbs {
+	padding-top: 40px;
+}
+
+.service-breadcrumbs nav {
+	margin-bottom: 0 !important;
+}
+
+.service-content + .service-children,
+.service-children + .section-works {
+	padding-top: 0;
+}
+
+.service-content__body > * + * {
+	margin-top: 0.6em;
+}
+
+.service-content__body ul,
+.service-content__body ol {
+	padding-left: 1.2em;
+	margin-bottom: 0;
+	font-size: clamp(1rem, 0.88rem + 0.49vw, 1.25rem);
+	line-height: 1.35;
+}
+
+.service-content__body .wp-block-columns,
+.service-content__body .wp-block-gallery,
+.service-content__body .wp-block-image {
+	margin-top: 40px;
+	margin-bottom: 40px;
+}
+
+.service-content__body .wp-block-columns {
+	gap: 24px;
+}
+
+.service-content__body li {
+	color: #000;
+}
+
+.service-content__body li::marker {
+	color: #000;
+}
+
+.service-content__body .wp-block-columns img {
+	aspect-ratio: 3 / 2;
+}
+
+.service-content__body img {
+	width: 100%;
+	height: auto;
+	border-radius: var(--border-radius);
+	object-fit: cover;
+}
+
+@media (max-width: 768px) {
+	.service-hero {
+		height: 400px;
+	}
+}
+/* Услуги: фото в блоке «Изображение и текст» — одного размера */
+.single-service .section-image .img-wrapper img {
+	width: 100%;
+	aspect-ratio: 3 / 2;
+	object-fit: cover;
+}
+
+/* Слайдер: затемнение — часть слоя фона (не отстаёт от смены слайда) */
+.home-hero .carousel-item::after {
+	content: none;
+}
+
+.home-hero .carousel-background {
+	z-index: 0;
+}
+
+.home-hero .carousel-background::after {
+	content: '';
+	position: absolute;
+	inset: 0;
+	background: linear-gradient(180deg, rgba(0, 0, 0, 0.75) 0%, rgba(0, 0, 0, 0.5) 35%, rgba(0, 0, 0, 0.5) 100%);
+}
+
+.home-hero .carousel-content {
+	z-index: 1;
+}
+
+/* Новый слайд проявляется поверх старого; старый остаётся под ним до конца перехода */
+@media (prefers-reduced-motion: no-preference) {
+	.home-hero .carousel-fade .carousel-item {
+		transition: opacity 0.8s ease-in-out;
+	}
+
+	.home-hero .carousel-fade .active.carousel-item-start,
+	.home-hero .carousel-fade .active.carousel-item-end {
+		transition: opacity 0s 0.8s;
+	}
+}
+
+/* Текст слайда появляется сразу вместе со сменой слайда */
+.home-hero .animate-up {
+	animation-duration: 0.6s;
+}
+
+.home-hero .delay-1 { animation-delay: 0s; }
+.home-hero .delay-2 { animation-delay: 0.1s; }
+.home-hero .delay-3 { animation-delay: 0.2s; }
+.home-hero .delay-4 { animation-delay: 0.3s; }
+
+/* Услуга: картинки — окно со слайдером */
+.service-gallery .service-card {
+	cursor: pointer;
+}
+
+.service-gallery-modal .modal-content {
+	background: rgba(17, 17, 17, 0.96);
+	border: 0;
+	border-radius: 0;
+	color: #fff;
+}
+
+.service-gallery-modal__bar {
+	position: absolute;
+	top: 0;
+	left: 0;
+	right: 0;
+	z-index: 3;
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	padding: 16px 24px;
+}
+
+.service-gallery-modal__counter {
+	font-size: 15px;
+	letter-spacing: 0.05em;
+	opacity: 0.75;
+}
+
+.service-gallery-modal .btn-close {
+	width: 1.25em;
+	height: 1.25em;
+	opacity: 0.8;
+}
+
+.service-gallery-modal .btn-close:hover {
+	opacity: 1;
+}
+
+.service-gallery-modal__carousel,
+.service-gallery-modal__carousel .carousel-inner,
+.service-gallery-modal__carousel .carousel-item {
+	height: 100%;
+}
+
+.service-gallery-modal__carousel:focus {
+	outline: none;
+}
+
+.service-gallery-modal__figure {
+	height: 100%;
+	margin: 0;
+	padding: 64px 90px 24px;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	gap: 16px;
+}
+
+.service-gallery-modal__figure img {
+	display: block;
+	width: min(100%, 1100px);
+	height: auto;
+	max-height: calc(100% - 56px);
+	object-fit: contain;
+	border-radius: 6px;
+}
+
+.service-gallery-modal__figure figcaption {
+	max-width: 900px;
+	text-align: center;
+	font-size: 18px;
+	line-height: 1.4;
+	color: rgba(255, 255, 255, 0.9);
+}
+
+.service-gallery-modal .carousel-control-prev,
+.service-gallery-modal .carousel-control-next {
+	width: 90px;
+	opacity: 0.7;
+}
+
+.service-gallery-modal .carousel-control-prev:hover,
+.service-gallery-modal .carousel-control-next:hover {
+	opacity: 1;
+}
+
+.service-gallery-modal .carousel-control-prev-icon,
+.service-gallery-modal .carousel-control-next-icon {
+	width: 44px;
+	height: 44px;
+	background-color: rgba(255, 255, 255, 0.12);
+	background-size: 45%;
+	border-radius: 50%;
+}
+
+@media (max-width: 767.98px) {
+	.service-gallery-modal__figure {
+		padding: 60px 12px 70px;
+	}
+
+	.service-gallery-modal__figure figcaption {
+		font-size: 15px;
+	}
+
+	.service-gallery-modal .carousel-control-prev,
+	.service-gallery-modal .carousel-control-next {
+		top: auto;
+		bottom: 12px;
+		height: 50px;
+		width: 60px;
+	}
+}

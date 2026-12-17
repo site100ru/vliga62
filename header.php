@@ -104,7 +104,7 @@
 						'container' => false,
 						'fallback_cb' => false,
 						'items_wrap' => '<ul id="%1$s" class="%2$s">%3$s</ul>',
-						'walker' => new Bootstrap_Walker_Nav_Menu(),
+						'walker' => new Mega_Walker_Nav_Menu(),
 					));
 					?>
 
@@ -183,7 +183,7 @@
 						'container' => false,
 						'fallback_cb' => false,
 						'items_wrap' => '<ul id="%1$s" class="%2$s">%3$s</ul>',
-						'walker' => new Bootstrap_Walker_Nav_Menu(),
+						'walker' => new Mega_Walker_Nav_Menu(),
 					));
 					?>
 

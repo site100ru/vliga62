@@ -14,9 +14,13 @@ wp_enqueue_script('hero-carousel-animation', get_template_directory_uri() . '/as
 	<div id="carouselMain" class="carousel slide carousel-fade" data-bs-ride="carousel" data-bs-interval="7000">
 		<div class="carousel-inner">
 			<?php foreach ($slides as $i => $s):
-				$bg = vl_img_url($s['image'] ?? 0, $s['image_url'] ?? '', 'full');
+				$service = !empty($s['service']) ? (int) $s['service'] : 0;
+				if ($service) {
+					$s['title'] = !empty($s['title']) ? $s['title'] : get_the_title($service);
+				}
+				$bg = ($service ? get_the_post_thumbnail_url($service, 'full') : '') ?: vl_img_url($s['image'] ?? 0, $s['image_url'] ?? '', 'full');
 				$tag = $i === 0 ? 'h1' : 'h2';
-				$more = $s['btn2_link'] ?? '';
+				$more = $service ? get_permalink($service) : ($s['btn2_link'] ?? '');
 				?>
 				<div class="carousel-item<?php echo $i === 0 ? ' active' : ''; ?><?php echo !empty($s['text']) ? ' has-text' : ''; ?>">
 					<div class="carousel-background" style="background-image:url('<?php echo esc_url($bg); ?>')"></div>

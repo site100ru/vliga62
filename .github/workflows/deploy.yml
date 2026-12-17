@@ -1,4 +1,4 @@
-name: Deploy vliga62.ru
+name: Deploy vliga62
 
 on:
   push:
@@ -11,9 +11,20 @@ jobs:
       - name: Connect to server
         uses: appleboy/ssh-action@v0.1.10
         with:
-          host: ${{ secrets.REGRU_HOST }}
-          username: ${{ secrets.REGRU_USER }}
-          key: ${{ secrets.REGRU_KEY }}
+          host: ${{ secrets.MOZAIKA_HOST }}
+          username: ${{ secrets.MOZAIKA_USER }}
+          key: ${{ secrets.MOZAIKA_KEY }}
           script: |
-            # cd /var/www/u1538455/data/www/vliga62.ru/wp-content/themes/vliga62
-            # git pull
+            #Переключаемся в нужную папку
+            cd ~/vliga62.ru/public_html/wp-content/themes/vliga62
+
+            # Первая выгрузка: если папка ещё не git-репозиторий — подключаем её к GitHub на месте
+            if [ ! -d .git ]; then
+              git init
+              git remote add origin git@github.com:site100ru/vliga62.git
+            fi
+
+            # Забираем свежую версию из GitHub.
+            # Если кто-то изменил файлы на сервере минуя GitHub, версия на сервере перезаписывается версией из GitHub
+            git fetch origin
+            git reset --hard origin/main

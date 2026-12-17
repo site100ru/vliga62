@@ -19,6 +19,16 @@ $advantages = get_field('advantages');
 $background_color = get_field('background_color') ?: 'dark';
 $columns_count = get_field('columns_count') ?: '2';
 
+// Пустой блок — «Ресурсы компании» с главной страницы
+if (empty($advantages) && function_exists('vl_front_advantages')) {
+  $front = vl_front_advantages();
+  if ($front) {
+    $section_title = $section_title ?: $front['section_title'];
+    $advantages = $front['advantages'];
+    $className .= ' ' . $front['className'];
+  }
+}
+
 // Определяем классы на основе настроек
 $section_class = 'section section-advantages';
 $section_class .= $background_color === 'dark' ? ' bg-image text-white' : ' text-dark';
