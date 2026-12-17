@@ -21,8 +21,10 @@ jobs:
             # Первая выгрузка: если папка ещё не git-репозиторий — подключаем её к GitHub на месте
             if [ ! -d .git ]; then
               git init
-              git remote add origin git@github.com:site100ru/vliga62.git
+              git remote add origin https://github.com/site100ru/vliga62.git
             fi
+            # Репозиторий публичный — забираем по https, ключ на сервере не нужен
+            git remote set-url origin https://github.com/site100ru/vliga62.git
 
             # Забираем свежую версию из GitHub.
             # Если кто-то изменил файлы на сервере минуя GitHub, версия на сервере перезаписывается версией из GitHub
