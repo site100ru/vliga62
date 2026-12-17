@@ -18,15 +18,12 @@ jobs:
             #Переключаемся в нужную папку
             cd ~/vliga62.ru/public_html/wp-content/themes/vliga62
 
-            # Первая выгрузка: если папка ещё не git-репозиторий — подключаем её к GitHub на месте
-            if [ ! -d .git ]; then
-              git init
-              git remote add origin https://github.com/site100ru/vliga62.git
-            fi
-            # Репозиторий публичный — забираем по https, ключ на сервере не нужен
-            git remote set-url origin https://github.com/site100ru/vliga62.git
+            #Клинируем репозиторий в папку (только для первой выгрузки!!!)
+            #git clone https://github.com/site100ru/vliga62.git .
 
-            # Забираем свежую версию из GitHub.
+            #Клинируем репозиторий в папку
+            git pull origin main
+
             # Если кто-то изменил файлы на сервере минуя GitHub, версия на сервере перезаписывается версией из GitHub
-            git fetch origin
-            git reset --hard origin/main
+            # git fetch origin
+            # git reset --hard origin/main
