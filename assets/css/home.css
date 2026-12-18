@@ -717,6 +717,14 @@
 	z-index: 0;
 }
 
+.home-hero .carousel-background.parallax-home-section {
+	height: auto;
+}
+
+.admin-bar .home-hero .carousel-background.parallax-home-section {
+	min-height: 686px;
+}
+
 .home-hero .carousel-background::after {
 	content: '';
 	position: absolute;
