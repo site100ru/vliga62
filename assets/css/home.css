@@ -186,6 +186,14 @@
 	object-position: 50% 0;
 }
 
+.work-item[href$="/aston-zemlyanye-raboty-fundamenty/"] .work-image {
+	object-position: 50% 0;
+}
+
+.work-item[href$="/asfaltirovanie-stoyanki-ryazanskaya-paletnaya-kompaniya/"] .work-image {
+	object-position: 50% 39%;
+}
+
 .service-children a[href$="/zemelnye-raboty/"] .work-image {
 	object-position: 50% 28%;
 }
@@ -605,6 +613,10 @@
 
 .postid-1021 .service-hero__bg.parallax-home-section {
 	background-position: 50% 13%;
+}
+
+.postid-1004 .service-hero__bg.parallax-home-section {
+	background-position: 50% 62%;
 }
 
 .service-hero__bg::after {
