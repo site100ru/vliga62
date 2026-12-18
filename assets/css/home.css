@@ -306,7 +306,7 @@
 .section-order .section-title h2 {
 	font-family: HelveticaNeueCondensed, var(--font3);
 	font-weight: 700;
-	line-height: 1.1;
+	line-height: 1;
 }
 
 .section-order__image {

@@ -156,18 +156,7 @@ a:hover {
 .section-title h6 {
 	font-weight: 700;
 	font-size: var(--section-font-size);
-	line-height: 0.83;
-}
-
-@media (max-width: 768px) {
-	.section-title h1,
-	.section-title h2,
-	.section-title h3,
-	.section-title h4,
-	.section-title h5,
-	.section-title h6 {
-		line-height: 1;
-	}
+	line-height: 1.25;
 }
 
 .section .section-image {
@@ -950,6 +939,11 @@ td span {
 
 .footer .footer-icon {
 	padding-top: 26px;
+}
+
+#company-in-footer,
+#im-in-footer {
+	line-height: 1;
 }
 
 #company-in-footer {
