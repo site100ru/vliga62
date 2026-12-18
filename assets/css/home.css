@@ -178,6 +178,7 @@
 
 .service-card .work-image {
 	max-height: none;
+	height: 100%;
 	object-fit: cover;
 }
 
@@ -186,12 +187,17 @@
 	object-position: 50% 0;
 }
 
+.work-item[href$="/asfaltirovanie-in-ryazanskom-rayone-dlya-ooo-pallettsentr/"] .work-image,
 .work-item[href$="/aston-zemlyanye-raboty-fundamenty/"] .work-image {
 	object-position: 50% 0;
 }
 
 .work-item[href$="/asfaltirovanie-stoyanki-ryazanskaya-paletnaya-kompaniya/"] .work-image {
 	object-position: 50% 39%;
+}
+
+.work-item[href$="/asfaltirovanie-in-ryazanskoy-oblasti-in-poselke-kurbatovo-dlya-chastnogo-litsa/"] .work-image {
+	object-position: 50% 34%;
 }
 
 .service-children a[href$="/zemelnye-raboty/"] .work-image {
@@ -623,7 +629,12 @@
 	content: '';
 	position: absolute;
 	inset: 0;
-	background: linear-gradient(180deg, rgba(0, 0, 0, 0.6) 0%, rgba(0, 0, 0, 0.45) 100%);
+	background: linear-gradient(180deg, rgba(0, 0, 0, 0.75) 0%, rgba(0, 0, 0, 0.5) 35%, rgba(0, 0, 0, 0.5) 100%);
+}
+
+.service-hero__bg[style*="d0b4d0b5d0bcd0bed0bdd182d0b0d0b6"]::after,
+.home-hero .carousel-background[style*="d0b4d0b5d0bcd0bed0bdd182d0b0d0b6"]::after {
+	background: linear-gradient(180deg, rgba(0, 0, 0, 0.75) 0%, rgba(0, 0, 0, 0.65) 35%, rgba(0, 0, 0, 0.65) 100%);
 }
 
 .service-hero__content {

@@ -1205,7 +1205,7 @@ td span {
 .work-image {
 	transition: transform 0.3s ease;
 	max-height: 277px;
-
+	height: 277px;
 	object-fit: cover;
 	object-position: center;
 }
