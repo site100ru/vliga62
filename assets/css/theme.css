@@ -321,10 +321,10 @@ td span {
 
 /* Иконки мессенджеров: наведение как в шаблоне «Мозаика» */
 .ico-button,
-.header-top .ico-button,
-.footer .ico-button,
+.header-top .nav-link.ico-button,
+.footer .nav-link.ico-button,
 .section-contacts .ico-button {
-	transition: opacity 0.25s;
+	transition: 0.25s;
 	text-decoration: none;
 }
 
