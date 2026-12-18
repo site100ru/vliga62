@@ -14,7 +14,7 @@ $show_breadcrumbs = get_field('show_breadcrumbs');
 $show_breadcrumbs = $show_breadcrumbs === null ? true : (bool) $show_breadcrumbs;
 ?>
 <section id="<?php echo esc_attr($id); ?>" class="service-hero<?php echo esc_attr($className); ?>">
-	<div class="service-hero__bg"<?php echo $bg ? ' style="background-image:url(\'' . esc_url($bg) . '\')"' : ''; ?>></div>
+	<div class="service-hero__bg parallax-home-section"<?php echo $bg ? ' style="background-image:url(\'' . esc_url($bg) . '\')"' : ''; ?>></div>
 	<div class="container service-hero__content text-center">
 		<img src="<?php echo esc_url(vl_home_img('hero-logo.webp')); ?>" alt="ГК «Высшая лига»" width="210" height="210"
 			class="service-hero__logo" />

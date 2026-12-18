@@ -15,7 +15,7 @@
 						class="img-fluid" />
 				</a>
 			</div>
-			<div class="col-xl-8">
+			<div class="col-xl-8 navbar navbar-expand-lg p-0">
 				<div class="navbar-collapse">
 					<?php
 					// Вывод основного меню в подвале
@@ -25,7 +25,7 @@
 						'container' => false,
 						'fallback_cb' => false,
 						'items_wrap' => '<ul id="%1$s" class="%2$s">%3$s</ul>',
-						'walker' => new Bootstrap_Walker_Nav_Menu(),
+						'walker' => new Mega_Walker_Nav_Menu(),
 					));
 					?>
 				</div>

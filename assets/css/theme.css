@@ -74,12 +74,12 @@ h5,
 p {
 	font-family: var(--font3);
 	font-size: clamp(1rem, 0.88rem + 0.49vw, 1.25rem);
-	line-height: 1.5;
+	line-height: 1.35;
 }
 
 ul li,
 ol li {
-	line-height: 1.5;
+	line-height: 1.35;
 	text-wrap: wrap;
 }
 
@@ -320,7 +320,10 @@ td span {
 }
 
 /* Иконки мессенджеров: наведение как в шаблоне «Мозаика» */
-.ico-button {
+.ico-button,
+.header-top .ico-button,
+.footer .ico-button,
+.section-contacts .ico-button {
 	transition: opacity 0.25s;
 	text-decoration: none;
 }
@@ -424,7 +427,7 @@ td span {
 }
 
 .header-nav-top.bg-transparent {
-	border-bottom: 1px solid #7d7d7d;
+	border-bottom: 1px solid rgba(100, 100, 100, 1);
 }
 
 .header-nav-top .nav-link {
@@ -758,7 +761,7 @@ td span {
 .section-content-grid h2,
 .section-content-grid h3,
 .section-content-grid h4 {
-	line-height: 1.5;
+	line-height: 1.2;
 }
 
 .section-grid-right p {
@@ -891,6 +894,20 @@ td span {
 	color: var(--color-accent);
 }
 
+.footer .navbar {
+	--bs-navbar-color: var(--white-color);
+	--bs-navbar-hover-color: var(--color-accent);
+	--bs-navbar-active-color: var(--color-accent);
+}
+
+.footer .navbar-nav .mega-menu-title {
+	text-transform: uppercase;
+}
+
+.footer .navbar-nav .mega-menu-link {
+	text-transform: none;
+}
+
 .footer .dropdown-toggle::after {
 	margin-left: 1rem;
 }
@@ -953,6 +970,8 @@ td span {
 
 .footer hr {
 	margin-top: 0;
+	border-top: 1px solid #646464;
+	opacity: 1;
 }
 
 .footer-menu .nav-link {
@@ -1213,7 +1232,7 @@ td span {
 
 .work-text p {
 	font-size: inherit;
-	line-height: 1.15;
+	line-height: 1.2;
 	margin-bottom: 0;
 }
 
@@ -1438,6 +1457,12 @@ td span {
 	height: 450px;
 }
 
+@media (max-width: 992px) {
+	.header-nav-bottom .time {
+		max-width: 100%;
+	}
+}
+
 @media (max-width: 768px) {
 	.single-product-img.approximation.img-wrapper.position-relative > img {
 		max-height: 400px;
@@ -1567,6 +1592,12 @@ td span {
 		transform: translateX(-50%);
 		width: min(1320px, calc(100vw - 24px));
 		margin-top: 0;
+	}
+
+	.footer .navbar .navbar-nav .mega-menu.dropdown-menu {
+		top: auto;
+		bottom: 100%;
+		margin-bottom: 8px;
 	}
 }
 

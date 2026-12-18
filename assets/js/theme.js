@@ -21,10 +21,30 @@
 
 /* Parallax home section */
 $(window).scroll(function (e) {
-	var scrolled = $(window).scrollTop();
-	$('.parallax-home-section').css('top', (-(scrolled * .35)) + 'px'); // 35 - скорость прокрутки
+    var scrolled = $(window).scrollTop();
+    $('.parallax-home-section').css('top', (-(scrolled * .35)) + 'px'); // 35 - скорость прокрутки
+    $('.parallax-home-section-closets').css('top', (-(scrolled * .35)) + 'px'); // 35 - скорость прокрутки
+    $('.index-parallax-home-section').css('top', (-(scrolled * .35)) + 'px'); // 35 - скорость прокрутки
+    $('.jobs-home-section').css('top', (-(scrolled * .35)) + 'px'); // 35 - скорость прокрутки
+    $('.closets-home-section').css('top', (-(scrolled * .35)) + 'px'); // 35 - скорость прокрутки
+    $('.parallax-home-section-portfolio').css('top', (-(scrolled * .35)) + 'px'); // 35 - скорость прокрутки
+    $('.home-cucina-parallax-home-section').css('top', (-(scrolled * .35)) + 'px'); // 35 - скорость прокрутки
 });
+
 /* End parallax home section */
+
+jQuery(function ($) {
+    if (!$('.parallax-background').length) return;
+    $(window).on('scroll', function () {
+        var scrollTop = $(window).scrollTop();
+        var sectionTop = $('.parallax-background').offset().top;
+        var sectionHeight = $('.parallax-background').outerHeight();
+        if (scrollTop + window.innerHeight > sectionTop && scrollTop < sectionTop + sectionHeight) {
+            var offset = (scrollTop - sectionTop) * 0.35;
+            $('.parallax-background').css('transform', 'translateY(' + offset + 'px)');
+        }
+    });
+});
 
 
 /* Функция "Выезжало */

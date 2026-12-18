@@ -75,14 +75,14 @@
 
 .home-hero .carousel-title {
 	margin-bottom: 0;
-	line-height: 1.05 !important;
+	line-height: 1.25 !important;
 }
 
 .home-hero .carousel-text {
 	max-width: 1076px;
 	margin: 20px 0 0;
 	font-size: clamp(1rem, 0.8rem + 0.9vw, 1.5rem);
-	line-height: 1.05;
+	line-height: 1.2;
 	color: #fff;
 }
 
@@ -223,7 +223,10 @@
 	--bs-gutter-y: 40px;
 }
 
-.section-advantages.resources h4,
+.section-advantages.resources h4 {
+	line-height: 1.2;
+}
+
 .section-advantages.resources p {
 	line-height: 1.35;
 }
@@ -560,6 +563,29 @@
 	}
 }
 
+.parallax-home-section {
+	min-height: 640px;
+	width: 100%;
+	position: fixed;
+	background-position: 50% 50%;
+	background-size: cover;
+	z-index: -1;
+}
+
+.home-hero,
+.service-hero {
+	clip-path: inset(0);
+}
+
+.service-hero__bg.parallax-home-section {
+	top: 0;
+	bottom: auto;
+}
+
+.admin-bar .service-hero__bg.parallax-home-section {
+	min-height: 686px;
+}
+
 .service-hero__bg::after {
 	content: '';
 	position: absolute;
@@ -587,7 +613,7 @@
 	font-weight: 700;
 	color: #fff;
 	margin-bottom: 30px;
-	line-height: 1.1;
+	line-height: 1.25;
 }
 
 .service-hero__content .btn {

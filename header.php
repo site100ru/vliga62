@@ -132,7 +132,7 @@
 							<?php endif; ?>
 
 							<!-- Время работы -->
-							<div class="mb-2 d-flex">
+							<div class="mb-2 d-flex align-items-center text-nowrap">
 								<img src="<?php echo get_template_directory_uri(); ?>/assets/img/ico/clock-ico.svg" style="width: 10px"
 									class="me-1" />
 								<?php echo esc_html(vl_contact('work_hours')); ?>

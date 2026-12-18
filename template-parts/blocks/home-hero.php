@@ -23,7 +23,7 @@ wp_enqueue_script('hero-carousel-animation', get_template_directory_uri() . '/as
 				$more = $service ? get_permalink($service) : ($s['btn2_link'] ?? '');
 				?>
 				<div class="carousel-item<?php echo $i === 0 ? ' active' : ''; ?><?php echo !empty($s['text']) ? ' has-text' : ''; ?>">
-					<div class="carousel-background" style="background-image:url('<?php echo esc_url($bg); ?>')"></div>
+					<div class="carousel-background parallax-home-section" style="background-image:url('<?php echo esc_url($bg); ?>')"></div>
 					<div class="carousel-content">
 						<div class="container home-hero__container text-center">
 							<img src="<?php echo esc_url($logo); ?>" alt="ГК «Высшая лига»" width="210" height="210"
