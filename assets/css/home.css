@@ -181,6 +181,23 @@
 	object-fit: cover;
 }
 
+.service-children a[href$="/asfaltirovanie-promyshlennykh-territoriy/"] .work-image,
+.service-children a[href$="/rekonstruktsiya-i-usilenie-sushchestvuyushchikh-pokrytiy/"] .work-image {
+	object-position: 50% 0;
+}
+
+.service-children a[href$="/zemelnye-raboty/"] .work-image {
+	object-position: 50% 28%;
+}
+
+.service-children a[href$="/ustroystvo-mnogosloynykh-osnovaniy-pod-promyshlennye-pokrytiya/"] .work-image {
+	object-position: 50% 45%;
+}
+
+.service-children a[href$="/demontazh-promyshlennykh-zdaniy-i-proizvodstvennykh-korpusov/"] .work-image {
+	object-position: 50% 79%;
+}
+
 .service-card.bg-linear-gradient::after {
 	background: linear-gradient(180deg, rgba(0, 0, 0, 0.15) 0%, rgba(0, 0, 0, 0.3) 70%, rgba(0, 0, 0, 0.85) 100%);
 }
@@ -584,6 +601,10 @@
 
 .admin-bar .service-hero__bg.parallax-home-section {
 	min-height: 686px;
+}
+
+.postid-1021 .service-hero__bg.parallax-home-section {
+	background-position: 50% 13%;
 }
 
 .service-hero__bg::after {
