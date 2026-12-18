@@ -4,7 +4,7 @@
  *
  * @package vliga
  */
-// Test
+
 get_header();
 ?>
 
