@@ -187,7 +187,8 @@ a:hover {
 .text-min {
 	font-family: var(--font3);
 	font-weight: 400;
-	font-size: clamp(1rem, 0.909rem + 0.45vw, 1.25rem);
+	font-size: clamp(1rem, 0.88rem + 0.49vw, 1.25rem);
+	line-height: 1.35;
 	color: var(--white);
 }
 
@@ -209,7 +210,7 @@ a:hover {
 
 .breadcrumb,
 .breadcrumb p {
-	font-family: var(--font3);
+	font-family: HelveticaNeueCyr, var(--font3);
 	font-weight: 300;
 	font-size: clamp(0.875rem, 0.755rem + 0.49vw, 1.125rem);
 	color: #7d7d7d;
@@ -1425,7 +1426,15 @@ td span {
 	font-family: var(--font3);
 	font-size: 14px;
 	font-weight: 400;
-	line-height: 1.35;
+	line-height: normal;
+	color: #4b4b4b !important;
+}
+
+.mobile-contacts .top-menu-tel {
+	font-size: 18px !important;
+	font-weight: 700;
+	line-height: normal;
+	color: #4b4b4b;
 }
 
 .footer-nav .local,
