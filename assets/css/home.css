@@ -140,6 +140,12 @@
 		min-height: 560px;
 	}
 
+	/* Фон фиксирован относительно окна: на узких экранах блок выше 640px, фона не хватало снизу */
+	.home-hero .carousel-background.parallax-home-section,
+	.admin-bar .home-hero .carousel-background.parallax-home-section {
+		min-height: max(900px, 100vh);
+	}
+
 	.home-hero .carousel-content {
 		padding: calc(var(--header-height) + 20px) 40px 60px;
 		min-height: 560px;
@@ -719,9 +725,18 @@
 	object-fit: cover;
 }
 
+/* Мобильная шапка фиксирована поверх страницы: отступ под неё и высота по содержимому */
+@media (max-width: 992px) {
+	.service-hero {
+		height: auto;
+		min-height: 500px;
+		padding: calc(var(--header-height) + 30px) 0 40px;
+	}
+}
+
 @media (max-width: 768px) {
 	.service-hero {
-		height: 400px;
+		min-height: 400px;
 	}
 }
 /* Услуги: фото в блоке «Изображение и текст» — одного размера */
