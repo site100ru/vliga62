@@ -208,9 +208,9 @@
 							<?php endif; ?>
 
 							<!-- Время работы -->
-							<div class="mb-2 d-flex pb-0 pb-mb-4">
+							<div class="mb-2 d-flex align-items-center pb-0 pb-mb-4">
 								<img src="<?php echo get_template_directory_uri(); ?>/assets/img/ico/clock-ico.svg"
-									style="width: 10px; position: relative; top: 2px" class="me-2 mb-2" />
+									style="width: 10px" class="me-2" />
 
 								<span class="time" >
 									<?php echo esc_html(vl_contact('work_hours')); ?>
