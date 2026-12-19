@@ -274,7 +274,6 @@ td span {
 
 /*** BUTTONS ***/
 
-/* Размеры по макету: большая кнопка 50px (15px + 20px + 15px), обводка 48px (1px + 13px + 20px + 13px + 1px) */
 .btn {
 	--bs-btn-padding-x: 20px;
 	--bs-btn-padding-y: 15px;
@@ -293,7 +292,6 @@ td span {
 	transition: background-color 0.25s ease, border-color 0.25s ease, color 0.25s ease, opacity 0.25s ease;
 }
 
-/* Состояния: без синих цветов Bootstrap */
 .btn-primary {
 	--bs-btn-color: #fff;
 	--bs-btn-bg: var(--color-accent);
@@ -309,7 +307,6 @@ td span {
 	--bs-btn-disabled-border-color: var(--color-accent);
 }
 
-/* Иконки мессенджеров: наведение как в шаблоне «Мозаика» */
 .ico-button,
 .header-top .nav-link.ico-button,
 .footer .nav-link.ico-button,
@@ -327,7 +324,6 @@ td span {
 	opacity: 0.7;
 }
 
-/* Фокус с клавиатуры — фирменный цвет вместо синего Bootstrap */
 .nav-link:focus-visible,
 .ico-button:focus-visible {
 	box-shadow: 0 0 0 0.25rem rgba(224, 167, 83, 0.35);
@@ -380,7 +376,6 @@ td span {
 	border-bottom: 1px solid #e1e1e1;
 }
 
-/* Высота шапки по макету: верхняя строка 60px, нижняя 80px */
 .header-top .header-nav-top {
 	height: 60px;
 	padding-top: 0 !important;
@@ -391,7 +386,6 @@ td span {
 	padding: 0;
 }
 
-/* Отступы верхней строки как в макете: 30px между контактами, 40px до мессенджеров, 20px между ними */
 .header-top .header-nav-top .navbar-nav {
 	gap: 20px;
 }
@@ -944,7 +938,7 @@ td span {
 
 #company-in-footer,
 #im-in-footer {
-	line-height: 1;
+	line-height: normal;
 }
 
 #company-in-footer {
@@ -1385,7 +1379,7 @@ td span {
 	animation-name: slideUpFade;
 	animation-duration: 0.8s;
 	animation-timing-function: ease-out;
-	animation-fill-mode: both; /* сохраняет конечное состояние */
+	animation-fill-mode: both; 
 }
 
 .delay-1 {

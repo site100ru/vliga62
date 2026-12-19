@@ -112,7 +112,6 @@
 	padding-top: var(--header-height);
 }
 
-/* Стрелки по макету — посередине полей по бокам от контейнера 1296px */
 @media (min-width: 1400px) {
 	.home-hero .carousel-control-prev,
 	.home-hero .carousel-control-next {
@@ -140,7 +139,6 @@
 		min-height: 560px;
 	}
 
-	/* Фон фиксирован относительно окна: на узких экранах блок выше 640px, фона не хватало снизу */
 	.home-hero .carousel-background.parallax-home-section,
 	.admin-bar .home-hero .carousel-background.parallax-home-section {
 		min-height: max(900px, 100vh);
@@ -260,6 +258,11 @@
 	--bs-gutter-y: 40px;
 }
 
+.section-advantages.bg-image h3,
+.section-advantages.bg-image h4 {
+	color: var(--white) !important;
+}
+
 .section-advantages.resources h4 {
 	line-height: 1.2;
 }
@@ -353,7 +356,6 @@
 	background-position: center;
 }
 
-/* Затемнение фото 10%, как в макете */
 .section-order__image::after {
 	content: '';
 	position: absolute;
@@ -374,7 +376,7 @@
 	background: transparent;
 	border: 1px solid #c8c8c8;
 	border-radius: 5px;
-	color: #fff;
+	color: var(--white);
 	font-family: Gilroy, var(--font3);
 	font-size: 16px;
 	text-align: right;
@@ -382,7 +384,7 @@
 }
 
 .order-form .form-control::placeholder {
-	color: #8c8c8c;
+	color: #969696;
 }
 
 .order-form .form-control:focus {
@@ -448,7 +450,7 @@
 	justify-content: flex-end;
 	gap: 12px;
 	max-width: 100%;
-	color: #fff;
+	color: var(--white);
 	font-family: Gilroy, var(--font3);
 	font-size: 16px;
 }
@@ -465,7 +467,6 @@
 	white-space: nowrap;
 }
 
-/* По макету: «Прикрепить файл» 140×35, «Рассчитать стоимость» 209×45 */
 .order-form__file .btn {
 	--bs-btn-padding-x: 10.5px;
 	--bs-btn-padding-y: 7.5px;
@@ -489,7 +490,7 @@
 	gap: 12px;
 	max-width: 400px;
 	text-align: right;
-	color: #fff;
+	color: var(--white);
 	font-family: Gilroy, var(--font3);
 	font-size: 16px;
 	line-height: 1.35;
@@ -520,7 +521,6 @@
 	height: 16px;
 	margin: 3px 0 0;
 	cursor: pointer;
-	/* Как в макете: серая рамка, при отметке — оранжевый квадрат без галочки */
 	appearance: none;
 	padding: 1px;
 	border: 1px solid #d9d9d9;
@@ -532,7 +532,6 @@
 	background-color: var(--color-accent);
 }
 
-/* Согласие — в одну строку, как в макете */
 @media (min-width: 577px) {
 	.order-form__consent {
 		max-width: none;
@@ -725,7 +724,6 @@
 	object-fit: cover;
 }
 
-/* Мобильная шапка фиксирована поверх страницы: отступ под неё и высота по содержимому */
 @media (max-width: 992px) {
 	.service-hero {
 		height: auto;
@@ -739,14 +737,12 @@
 		min-height: 400px;
 	}
 }
-/* Услуги: фото в блоке «Изображение и текст» — одного размера */
 .single-service .section-image .img-wrapper img {
 	width: 100%;
 	aspect-ratio: 3 / 2;
 	object-fit: cover;
 }
 
-/* Слайдер: затемнение — часть слоя фона (не отстаёт от смены слайда) */
 .home-hero .carousel-item::after {
 	content: none;
 }
@@ -774,7 +770,6 @@
 	z-index: 1;
 }
 
-/* Новый слайд проявляется поверх старого; старый остаётся под ним до конца перехода */
 @media (prefers-reduced-motion: no-preference) {
 	.home-hero .carousel-fade .carousel-item {
 		transition: opacity 0.8s ease-in-out;
@@ -785,7 +780,6 @@
 		transition: opacity 0s 0.8s;
 	}
 
-	/* Текст уходящего слайда гаснет сразу, не дожидаясь конца перехода */
 	.home-hero .carousel-fade .active.carousel-item-start .carousel-content,
 	.home-hero .carousel-fade .active.carousel-item-end .carousel-content {
 		opacity: 0;
@@ -793,7 +787,6 @@
 	}
 }
 
-/* Текст слайда появляется сразу вместе со сменой слайда */
 .home-hero .animate-up {
 	animation-duration: 0.6s;
 }
@@ -803,7 +796,6 @@
 .home-hero .delay-3 { animation-delay: 0.2s; }
 .home-hero .delay-4 { animation-delay: 0.3s; }
 
-/* Услуга: картинки — окно со слайдером */
 .service-gallery .service-card {
 	cursor: pointer;
 }

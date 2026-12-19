@@ -297,13 +297,9 @@
 						©<?php echo date('Y'); ?> <?php echo get_bloginfo('name'); ?> | ИНН <?php the_field('company_inn', 'option'); ?>
 					</div>
 
-					<div id="company-in-footer" class="policy-in-footer">
-						<a class="links-one footer-links" href="<?php echo get_template_directory_uri(); ?>/docs/Privacy-Policy.pdf" target="_blank">Политика конфиденциальности</a><span class="d-block d-md-none"></span><span class="d-none d-md-inline-block">&nbsp;|&nbsp;</span><a class="footer-links" href="<?php echo get_template_directory_uri(); ?>/docs/Consent-to-the-processing-of-personal-data.pdf" target="_blank">Согласие на обработку персональных данных</a>
-					</div>
-
 					<div id="im-in-footer">
-						Создание, продвижение и поддержка:
-						<a href="https://site100.ru" class="footer-links">site100.ru</a>
+						Создание и продвижение сайтов:
+						<a href="https://site100.ru" class="footer-links text-decoration-underline">site100.ru</a>
 					</div>
 				</div>
 			</div>
