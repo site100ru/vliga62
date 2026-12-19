@@ -1221,13 +1221,17 @@ td span {
 	bottom: 0;
 	right: 0;
 	left: 0;
-	padding: 24px;
+	padding: 24px 24px 22px;
 
 	font-family: var(--font3);
 	font-weight: 700;
 	font-size: clamp(1rem, 0.955rem + 0.23vw, 1.125rem);
 	color: #e1e1e1;
 	z-index: 2;
+}
+
+.work-text.text-white {
+	color: #e1e1e1 !important;
 }
 
 .work-text p {
