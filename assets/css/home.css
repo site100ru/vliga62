@@ -139,13 +139,35 @@
 		min-height: 560px;
 	}
 
+	.home-hero .carousel-inner {
+		display: grid;
+		height: auto;
+	}
+
+	.home-hero .carousel-item {
+		display: block;
+		grid-area: 1 / 1;
+		float: none;
+		margin-right: 0;
+		height: auto;
+	}
+
+	.home-hero .carousel-item:not(.active):not(.carousel-item-next):not(.carousel-item-prev) {
+		visibility: hidden;
+	}
+
+	.home-hero .carousel-item .carousel-content {
+		height: 100%;
+	}
+
 	.home-hero .carousel-background.parallax-home-section,
 	.admin-bar .home-hero .carousel-background.parallax-home-section {
 		min-height: max(900px, 100vh);
 	}
 
 	.home-hero .carousel-content {
-		padding: calc(var(--header-height) + 20px) 40px 60px;
+		padding: calc(var(--header-height) + 40px) 40px 40px;
+		align-items: center;
 		min-height: 560px;
 	}
 }
