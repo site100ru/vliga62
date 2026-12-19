@@ -1420,6 +1420,14 @@ td span {
 	font-size: 14px;
 }
 
+.mobile-contacts,
+.mobile-contacts .time {
+	font-family: var(--font3);
+	font-size: 14px;
+	font-weight: 400;
+	line-height: 1.35;
+}
+
 .footer-nav .local,
 .footer-nav .time{
 	max-width: 135px;

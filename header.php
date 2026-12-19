@@ -115,7 +115,7 @@
 								Обратный звонок
 							</button>
 						</li>
-						<li class="nav-item d-lg-none text-dark">
+						<li class="nav-item d-lg-none text-dark mobile-contacts">
 
 							<!-- Адрес -->
 							<div>
@@ -194,7 +194,7 @@
 								Обратный звонок
 							</button>
 						</li>
-						<li class="nav-item d-lg-none text-dark">
+						<li class="nav-item d-lg-none text-dark mobile-contacts">
 							<!-- Адрес -->
 							<div>
 								<img src="<?php echo get_template_directory_uri(); ?>/assets/img/ico/location-ico.svg"
