@@ -39,7 +39,7 @@ h1 {
 h2 {
 	font-family: var(--font3);
 	font-size: clamp(1.5rem, 1.319rem + 0.74vw, 1.875rem);
-	line-height: 0.83;
+	line-height: 1.25;
 	font-weight: 700;
 }
 
