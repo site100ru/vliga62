@@ -936,9 +936,10 @@ td span {
 	padding-top: 26px;
 }
 
+/* По макету: линия → 18px → строка 20px → 2px → строка 20px → 18px */
 #company-in-footer,
 #im-in-footer {
-	line-height: normal;
+	line-height: 20px;
 }
 
 #company-in-footer {
@@ -947,6 +948,15 @@ td span {
 	font-size: 14px;
 	text-align: center;
 	color: #fff;
+	margin-bottom: 2px;
+}
+
+#im-in-footer .footer-links {
+	color: #fff;
+}
+
+#im-in-footer .footer-links:hover {
+	color: var(--color-accent);
 }
 #im-in-footer {
 	font-family: var(--font3);
@@ -959,6 +969,7 @@ td span {
 
 .footer hr {
 	margin-top: 0;
+	margin-bottom: 18px;
 	border-top: 1px solid #646464;
 	opacity: 1;
 }
